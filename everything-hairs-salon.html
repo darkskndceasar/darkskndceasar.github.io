@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everything Hairs & Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-purple: #1a0a2e;
+    --mid-purple: #2d1054;
+    --light-purple: #4a1a7a;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-pale: #f5e9c4;
+    --white: #faf8f5;
+    --off-white: #f0eae0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--deep-purple);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(26, 10, 46, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    display: block;
+    font-size: 0.6rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: var(--gold-pale);
+    text-transform: uppercase;
+    margin-top: -2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--off-white);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep-purple) !important;
+    padding: 0.55rem 1.6rem;
+    font-weight: 600 !important;
+    border-radius: 2px;
+    transition: opacity 0.3s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.88; color: var(--deep-purple) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(74,26,122,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 55vw;
+    height: 55vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,26,122,0.5) 0%, rgba(45,16,84,0.3) 40%, transparent 70%);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 9rem 4rem 5rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 1.8rem;
+    color: var(--white);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: rgba(250,248,245,0.65);
+    font-weight: 300;
+    max-width: 380px;
+    margin-bottom: 2.8rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep-purple);
+    padding: 0.9rem 2.4rem;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-pale);
+    padding: 0.9rem 2.4rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    background: transparent;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    padding: 9rem 5rem 5rem 2rem;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 320px;
+    height: 420px;
+  }
+
+  .hero-card {
+    position: absolute;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .hero-card-main {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, var(--mid-purple), var(--light-purple));
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+  }
+
+  .hero-card-deco1 {
+    width: 80%;
+    height: 80%;
+    top: -20px;
+    right: -20px;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.62rem;
+    color: rgba(250,248,245,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  .hero-card-badge {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep-purple);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 auto;
+    width: fit-content;
+  }
+
+  .gold-divider .line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .gold-divider .diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    padding: 7rem 5rem;
+    position: relative;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-desc {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: rgba(250,248,245,0.55);
+    max-width: 520px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* ─── SERVICES ─── */
+  #services {
+    background: linear-gradient(180deg, var(--deep-purple) 0%, var(--mid-purple) 50%, var(--deep-purple) 100%);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--deep-purple);
+    padding: 2.5rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover { background: rgba(74,26,122,0.3); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+    color: var(--white);
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: rgba(250,248,245,0.5);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .service-items {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-items li {
+    font-size: 0.75rem;
+    color: rgba(250,248,245,0.5);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .service-items li::before {
+    content: '—';
+    color: var(--gold);
+    font-size: 0.6rem;
+  }
+
+  .service-from {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+  }
+
+  .service-from .label {
+    font-size: 0.65rem;
+    color: rgba(250,248,245,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .service-from .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .service-book-btn {
+    margin-top: 1.2rem;
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .service-book-btn:hover { border-color: var(--gold); }
+
+  /* ─── BOOKING SECTION ─── */
+  #booking {
+    background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(45,16,84,0.6) 0%, var(--deep-purple) 70%);
+  }
+
+  .booking-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .booking-tabs {
+    display: flex;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  .booking-tab {
+    flex: 1;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250,248,245,0.5);
+    cursor: pointer;
+    transition: all 0.3s;
+    background: transparent;
+    border: none;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .booking-tab.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep-purple);
+    font-weight: 600;
+  }
+
+  .booking-tab:hover:not(.active) {
+    background: rgba(201,168,76,0.08);
+    color: var(--gold-pale);
+  }
+
+  .booking-panel {
+    display: none;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-top: none;
+    padding: 3rem;
+    background: rgba(26,10,46,0.5);
+    backdrop-filter: blur(8px);
+    border-radius: 0 0 3px 3px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .booking-panel.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-group label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(250,248,245,0.5);
+    font-weight: 400;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  .form-group select option { background: var(--mid-purple); color: var(--white); }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.25em;
+  }
+
+  /* Calendly embed */
+  .calendly-section {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .calendly-info {
+    font-size: 0.88rem;
+    color: rgba(250,248,245,0.6);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .calendly-embed-container {
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    min-height: 650px;
+    background: rgba(255,255,255,0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 3rem;
+  }
+
+  .calendly-placeholder-icon {
+    font-size: 3rem;
+    opacity: 0.4;
+  }
+
+  .calendly-placeholder-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: rgba(250,248,245,0.4);
+    font-style: italic;
+  }
+
+  .calendly-placeholder-sub {
+    font-size: 0.8rem;
+    color: rgba(250,248,245,0.3);
+    max-width: 400px;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  .calendly-setup-guide {
+    background: rgba(201,168,76,0.06);
+    border: 1px dashed rgba(201,168,76,0.25);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-top: 1.5rem;
+    text-align: left;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .calendly-setup-guide h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .calendly-steps {
+    list-style: none;
+    counter-reset: steps;
+  }
+
+  .calendly-steps li {
+    counter-increment: steps;
+    font-size: 0.8rem;
+    color: rgba(250,248,245,0.6);
+    line-height: 1.7;
+    padding: 0.4rem 0;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .calendly-steps li::before {
+    content: counter(steps);
+    width: 20px;
+    height: 20px;
+    background: rgba(201,168,76,0.2);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .calendly-code {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 3px;
+    padding: 0.8rem 1rem;
+    margin-top: 0.8rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: var(--gold-pale);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* ─── PROCESS ─── */
+  #process {
+    background: var(--mid-purple);
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.03) 40px,
+      rgba(201,168,76,0.03) 41px
+    );
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .process-step {
+    text-align: center;
+    padding: 0 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .process-step:nth-child(2) { animation-delay: 0.1s; }
+  .process-step:nth-child(3) { animation-delay: 0.2s; }
+  .process-step:nth-child(4) { animation-delay: 0.3s; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+  .step-num {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--deep-purple);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    color: rgba(250,248,245,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--deep-purple);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-info p {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: rgba(250,248,245,0.55);
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-detail-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .contact-detail-text {
+    font-size: 0.83rem;
+    color: rgba(250,248,245,0.65);
+  }
+
+  .contact-detail-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.1rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .social-link {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: rgba(250,248,245,0.5);
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+
+  .social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: rgba(0,0,0,0.3);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 2rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(250,248,245,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    color: rgba(250,248,245,0.3);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--mid-purple);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 4px;
+    padding: 3rem;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+  .modal-close {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    background: none;
+    border: none;
+    color: rgba(250,248,245,0.4);
+    font-size: 1.2rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--gold); }
+
+  .modal-service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 0.3rem;
+  }
+
+  .modal-badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-desc {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: rgba(250,248,245,0.6);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  /* Notification toast */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep-purple);
+    padding: 1rem 2rem;
+    border-radius: 3px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    z-index: 2000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-content { padding: 9rem 2rem 5rem; }
+    section { padding: 5rem 2rem; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+    .process-steps::before { display: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+  }
+
+  /* Subtle scroll reveal (CSS only) */
+  @keyframes revealSection {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Everything Hairs & Salon
+    <span>Premium Hair Studio</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-ornament"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Winder, Georgia's Premier Braid & Wig Studio</p>
+    <h1 class="hero-title">
+      Your Hair.<br>
+      <em>Your Crown.</em><br>
+      Your Story.
+    </h1>
+    <p class="hero-sub">
+      Specialising in protective braids, wig installations, dreadlocks, and premium wig repair & revamping. Book your transformation today.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book an Appointment</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hero-card hero-card-deco1"></div>
+      <div class="hero-card hero-card-main">
+        <span class="hero-card-badge">✦ Now Booking</span>
+        <p class="hero-card-title">Book Your<br>Perfect Look Today</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Services</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Our Expertise</p>
+    <h2 class="section-title">Services We <em>Offer</em></h2>
+    <p class="section-desc">From intricate braids to flawless wig installations — every style crafted with care and precision.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- Braids -->
+    <div class="service-card" onclick="openModal('braids')">
+      <div class="service-icon">🪢</div>
+      <h3 class="service-name">Protective Braids</h3>
+      <p class="service-desc">Stunning protective styles that keep your natural hair healthy and looking beautiful.</p>
+      <ul class="service-items">
+        <li>Knotless Box Braids</li>
+        <li>Cornrows & Feed-In Braids</li>
+        <li>Fulani & Tribal Braids</li>
+        <li>Ghana Braids</li>
+        <li>Micro Braids</li>
+      </ul>
+      <div class="service-from">
+        <span class="label">from</span>
+        <span class="price">₦25,000</span>
+      </div>
+      <button class="service-book-btn" onclick="event.stopPropagation(); scrollToBooking('Protective Braids')">Book This Service →</button>
+    </div>
+
+    <!-- Wig Installations -->
+    <div class="service-card" onclick="openModal('wigs')">
+      <div class="service-icon">👑</div>
+      <h3 class="service-name">Wig Installations</h3>
+      <p class="service-desc">Seamless wig installs that look completely natural, tailored to your bone structure.</p>
+      <ul class="service-items">
+        <li>Lace Front Installation</li>
+        <li>Full Lace Wig Install</li>
+        <li>Closure & Frontal Sew-In</li>
+        <li>Glue-Down & HD Lace</li>
+        <li>U-Part & V-Part Wigs</li>
+      </ul>
+      <div class="service-from">
+        <span class="label">from</span>
+        <span class="price">₦18,000</span>
+      </div>
+      <button class="service-book-btn" onclick="event.stopPropagation(); scrollToBooking('Wig Installation')">Book This Service →</button>
+    </div>
+
+    <!-- Wig Repair & Revamping -->
+    <div class="service-card" onclick="openModal('repair')">
+      <div class="service-icon">✂️</div>
+      <h3 class="service-name">Wig Repair & Revamp</h3>
+      <p class="service-desc">Breathe new life into your old wigs — from deep restoration to complete style transformations.</p>
+      <ul class="service-items">
+        <li>Wig Deep Conditioning</li>
+        <li>Lace Repair & Replacement</li>
+        <li>Wig Bleaching & Tinting</li>
+        <li>Style Revamp & Cut</li>
+        <li>Hairline Customisation</li>
+      </ul>
+      <div class="service-from">
+        <span class="label">from</span>
+        <span class="price">₦8,000</span>
+      </div>
+      <button class="service-book-btn" onclick="event.stopPropagation(); scrollToBooking('Wig Repair & Revamp')">Book This Service →</button>
+    </div>
+
+    <!-- Dreadlocks -->
+    <div class="service-card" onclick="openModal('dreads')">
+      <div class="service-icon">🌿</div>
+      <h3 class="service-name">Dreadlocks</h3>
+      <p class="service-desc">Expert loc services from installation through maintenance — we cultivate your locs with love.</p>
+      <ul class="service-items">
+        <li>Starter Locs (Freeform)</li>
+        <li>Comb Coil Starter Locs</li>
+        <li>Interlocking & Retwisting</li>
+        <li>Loc Extensions</li>
+        <li>Loc Repair & Joining</li>
+      </ul>
+      <div class="service-from">
+        <span class="label">from</span>
+        <span class="price">₦20,000</span>
+      </div>
+      <button class="service-book-btn" onclick="event.stopPropagation(); scrollToBooking('Dreadlocks')">Book This Service →</button>
+    </div>
+
+    <!-- Natural Hair Treatments -->
+    <div class="service-card" onclick="openModal('natural')">
+      <div class="service-icon">💆</div>
+      <h3 class="service-name">Natural Hair Care</h3>
+      <p class="service-desc">Nourishing treatments to restore, strengthen, and celebrate your natural texture.</p>
+      <ul class="service-items">
+        <li>Hot Oil Treatments</li>
+        <li>Blow Out & Stretch</li>
+        <li>Twist Outs & Bantu Knots</li>
+        <li>Steam Treatments</li>
+        <li>Scalp Treatments</li>
+      </ul>
+      <div class="service-from">
+        <span class="label">from</span>
+        <span class="price">₦10,000</span>
+      </div>
+      <button class="service-book-btn" onclick="event.stopPropagation(); scrollToBooking('Natural Hair Care')">Book This Service →</button>
+    </div>
+
+    <!-- Premium Add-ons -->
+    <div class="service-card" onclick="openModal('addons')">
+      <div class="service-icon">✨</div>
+      <h3 class="service-name">Styling & Add-Ons</h3>
+      <p class="service-desc">Finishing touches and express services to complete your look flawlessly.</p>
+      <ul class="service-items">
+        <li>Edge Control & Styling</li>
+        <li>Beads & Accessories</li>
+        <li>Hair Colour Consultation</li>
+        <li>Wig Cap Construction</li>
+        <li>Hair Extension Maintenance</li>
+      </ul>
+      <div class="service-from">
+        <span class="label">from</span>
+        <span class="price">₦5,000</span>
+      </div>
+      <button class="service-book-btn" onclick="event.stopPropagation(); scrollToBooking('Styling Add-On')">Book This Service →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Simple & Easy</p>
+    <h2 class="section-title">How It <em>Works</em></h2>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h4 class="step-title">Choose a Service</h4>
+      <p class="step-desc">Browse our services and pick the perfect style or treatment for you.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h4 class="step-title">Pick a Time</h4>
+      <p class="step-desc">Select a date and time that works for your schedule from our availability.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h4 class="step-title">Get Confirmed</h4>
+      <p class="step-desc">Receive instant confirmation and reminders straight to your phone or email.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h4 class="step-title">Arrive & Glow</h4>
+      <p class="step-desc">Come in, relax, and leave with hair that turns heads everywhere you go.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Reserve Your Spot</p>
+    <h2 class="section-title">Book an <em>Appointment</em></h2>
+    <p class="section-desc">Fill in the form below or use our Calendly to pick a time that works perfectly for you.</p>
+  </div>
+
+  <div class="booking-container">
+    <div class="booking-tabs">
+      <button class="booking-tab active" onclick="switchTab('manual')">Manual Booking</button>
+      <button class="booking-tab" onclick="switchTab('calendly')">Book via Calendly</button>
+    </div>
+
+    <!-- Manual Form -->
+    <div class="booking-panel active" id="tab-manual">
+      <form onsubmit="submitBooking(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="e.g. Amara" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="e.g. Okafor" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+234 801 234 5678" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="amara@email.com">
+          </div>
+          <div class="form-group">
+            <label>Select Service</label>
+            <select id="service" required>
+              <option value="">Choose a service...</option>
+              <optgroup label="Braids">
+                <option>Knotless Box Braids</option>
+                <option>Cornrows & Feed-In Braids</option>
+                <option>Fulani & Tribal Braids</option>
+                <option>Ghana Braids</option>
+                <option>Micro Braids</option>
+              </optgroup>
+              <optgroup label="Wig Installations">
+                <option>Lace Front Installation</option>
+                <option>Full Lace Wig Install</option>
+                <option>Closure & Frontal Sew-In</option>
+                <option>Glue-Down & HD Lace Install</option>
+              </optgroup>
+              <optgroup label="Wig Repair & Revamp">
+                <option>Wig Deep Conditioning</option>
+                <option>Lace Repair & Replacement</option>
+                <option>Style Revamp & Cut</option>
+              </optgroup>
+              <optgroup label="Dreadlocks">
+                <option>Starter Locs</option>
+                <option>Loc Retwisting & Maintenance</option>
+                <option>Loc Extensions</option>
+              </optgroup>
+              <optgroup label="Natural Hair & Add-Ons">
+                <option>Natural Hair Treatment</option>
+                <option>Styling & Add-Ons</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select id="time" required>
+              <option value="">Select a time...</option>
+              <option>8:00 AM</option>
+              <option>9:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>3:00 PM</option>
+              <option>4:00 PM</option>
+              <option>5:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>How did you hear about us?</label>
+            <select id="source">
+              <option value="">Optional...</option>
+              <option>Instagram</option>
+              <option>WhatsApp</option>
+              <option>TikTok</option>
+              <option>Friend / Referral</option>
+              <option>Google Search</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Additional Notes</label>
+            <textarea id="notes" placeholder="Any special requests, hair length details, or questions..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary form-submit">Request Appointment</button>
+      </form>
+    </div>
+
+    <!-- Calendly Tab -->
+    <div class="booking-panel" id="tab-calendly">
+      <div class="calendly-section">
+        <p class="calendly-info">
+          Connect your Calendly account to let clients book directly into your calendar — fully automated with reminders, confirmations, and zero back-and-forth.
+        </p>
+        <div class="calendly-embed-container" id="calendly-embed">
+          <div class="calendly-placeholder-icon">📅</div>
+          <p class="calendly-placeholder-text">Calendly Booking Widget</p>
+          <p class="calendly-placeholder-sub">Once configured, your Calendly scheduling page will appear here, allowing clients to book appointments directly.</p>
+        </div>
+        <div class="calendly-setup-guide">
+          <h4>✦ How to Connect Calendly</h4>
+          <ol class="calendly-steps">
+            <li>Create a free account at <strong>calendly.com</strong> and set up your event types (e.g. "Box Braids Appointment – 3hrs")</li>
+            <li>Configure your working hours, buffer time between appointments, and cancellation policy in your Calendly settings</li>
+            <li>In your Calendly dashboard, go to <strong>Share → Embed</strong> and copy your unique embed URL (format: <code>calendly.com/your-name/event-type</code>)</li>
+            <li>Replace the placeholder URL in this page's source code with your Calendly link:</li>
+          </ol>
+          <div class="calendly-code">data-url="https://calendly.com/YOUR_USERNAME/hair-appointment"</div>
+          <ol class="calendly-steps" style="margin-top:0.8rem;">
+            <li>Enable the Calendly widget script tag in the HTML (already commented in this file below the embed section)</li>
+            <li>Optional: Connect Calendly to WhatsApp or Google Calendar for automatic syncing and client reminders</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Find Us</p>
+    <h2 class="section-title">Get In <em>Touch</em></h2>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>We'd love to hear from you</h3>
+      <p>Whether you have questions about a service, want to check availability, or just need advice on your hair journey — we're always happy to chat.</p>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Location</span>
+          <span id="display-address">Winder, Georgia 30680</span>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Phone / WhatsApp</span>
+          <span id="display-phone">(470) 000-0000</span>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🕐</div>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Working Hours</span>
+          <span id="display-hours">Tue – Sat: 9:00 AM – 6:00 PM</span>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📧</div>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Email</span>
+          <span id="display-email">hello@everythinghairs.com</span>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a class="social-link" href="#" title="Instagram">📸</a>
+        <a class="social-link" href="#" title="WhatsApp">💬</a>
+        <a class="social-link" href="#" title="TikTok">🎵</a>
+        <a class="social-link" href="#" title="Facebook">👥</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="gold-divider" style="justify-content:flex-start; margin-bottom: 2rem;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line"></div>
+      </div>
+      <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; margin-bottom:1rem; color:var(--white);">Quick Message</h4>
+      <form onsubmit="submitContact(event)">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Amara Okafor" required>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Phone</label>
+            <input type="text" placeholder="+234 800 000 0000" required>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="I'd like to know more about..." style="min-height:120px;" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; text-align:center;">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Everything Hairs & Salon</div>
+  <p class="footer-copy">© 2024 Everything Hairs & Salon. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<!-- SERVICE MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════ Calendly Widget (uncomment & add your URL to activate) ═══════════
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+<script>
+  // Auto-init Calendly inline embed when the Calendly tab is opened
+  function initCalendly() {
+    Calendly.initInlineWidget({
+      url: 'https://calendly.com/YOUR_USERNAME/hair-appointment',
+      parentElement: document.getElementById('calendly-embed'),
+      prefill: {},
+      utm: {}
+    });
+  }
+</script>
+═══════════════════════════════════════════════════════════════════════════════ -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ═══════════════════════════════════════════════════════════════════
+  // ✏️  SALON INFO — EDIT THIS SECTION TO UPDATE CONTACT DETAILS
+  // ═══════════════════════════════════════════════════════════════════
+  const SALON_INFO = {
+    name:       "Everything Hairs & Salon",
+    address:    "Winder, Georgia 30680",      // ← Update your full street address here
+    city:       "Winder, GA",                 // ← Used in hero tagline
+    phone:      "(470) 000-0000",             // ← Your phone number
+    email:      "hello@everythinghairs.com",  // ← Your email address
+    hours:      "Tue – Sat: 9:00 AM – 6:00 PM", // ← Your working hours
+    instagram:  "#",                          // ← Paste your Instagram URL
+    whatsapp:   "#",                          // ← Paste your WhatsApp link (e.g. https://wa.me/14701234567)
+    tiktok:     "#",                          // ← Paste your TikTok URL
+    facebook:   "#",                          // ← Paste your Facebook URL
+  };
+  // ═══════════════════════════════════════════════════════════════════
+
+  // Auto-populate all contact fields from config above
+  document.addEventListener('DOMContentLoaded', () => {
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('display-address', SALON_INFO.address);
+    set('display-phone',   SALON_INFO.phone);
+    set('display-email',   SALON_INFO.email);
+    set('display-hours',   SALON_INFO.hours);
+
+    // Update social links
+    const socials = document.querySelectorAll('.social-link');
+    const links = [SALON_INFO.instagram, SALON_INFO.whatsapp, SALON_INFO.tiktok, SALON_INFO.facebook];
+    socials.forEach((a, i) => { if (links[i]) a.href = links[i]; });
+
+    // Update hero eyebrow with city
+    const eyebrow = document.querySelector('.hero-eyebrow');
+    if (eyebrow) eyebrow.textContent = `${SALON_INFO.city}'s Premier Braid & Wig Studio`;
+
+    // Set min date for booking form
+    const dateInput = document.getElementById('date');
+    if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+  });
+
+  const serviceData = {
+    braids: {
+      name: 'Protective Braids',
+      desc: 'Our braiding specialists are trained in all braid styles, from classic cornrows to intricate knotless box braids. We use premium braiding hair and take our time to ensure clean, tight, long-lasting results that protect your natural hair.',
+      badge: 'From ₦25,000 · 3–8 hours',
+      items: ['Knotless Box Braids', 'Cornrows & Feed-In Braids', 'Fulani & Tribal Braids', 'Ghana Braids', 'Micro Braids', 'Goddess Braids', 'Jumbo Braids']
+    },
+    wigs: {
+      name: 'Wig Installations',
+      desc: 'A flawless wig install starts with proper prep and a stylist who understands your bone structure. We do thorough braiding foundations, secure your lace for an undetectable finish, and style the wig to perfectly frame your face.',
+      badge: 'From ₦18,000 · 1–3 hours',
+      items: ['Lace Front Install', 'Full Lace Wig', 'Closure & Frontal Sew-In', 'Glue-Down & HD Lace', 'U-Part & V-Part', 'Wig Cut & Style']
+    },
+    repair: {
+      name: 'Wig Repair & Revamp',
+      desc: 'Don\'t throw away a damaged wig — bring it to us. From tangled, dried-out units to ripped lace and shedding wefts, our wig restoration service can bring your favourite pieces back to life.',
+      badge: 'From ₦8,000 · 1–4 hours',
+      items: ['Deep Conditioning', 'Lace Repair & Replacement', 'Bleaching & Tinting', 'Style Revamp & Cut', 'Hairline Customisation', 'Density Correction']
+    },
+    dreads: {
+      name: 'Dreadlocks',
+      desc: 'Locs are a lifestyle and we treat them as such. Whether you\'re starting your loc journey, maintaining mature locs, or need a repair, we provide expert, gentle care that helps your locs thrive.',
+      badge: 'From ₦20,000 · 2–6 hours',
+      items: ['Starter Locs (Freeform)', 'Comb Coil Locs', 'Interlocking', 'Retwisting & Maintenance', 'Loc Extensions', 'Loc Repair & Joining']
+    },
+    natural: {
+      name: 'Natural Hair Care',
+      desc: 'Your natural hair deserves expert love. Our natural hair treatments are designed to restore moisture, strengthen strands, and bring out the best in your natural texture — leaving you nourished and flourishing.',
+      badge: 'From ₦10,000 · 1–2 hours',
+      items: ['Hot Oil Treatments', 'Blow Out & Stretch', 'Twist Outs & Bantu Knots', 'Steam Treatments', 'Scalp Treatments', 'Moisturise & Seal']
+    },
+    addons: {
+      name: 'Styling & Add-Ons',
+      desc: 'The finishing touches matter. Our add-on services elevate any look — from edge control and accessories to wig cap construction and extension maintenance. Perfect as standalone express services too.',
+      badge: 'From ₦5,000 · 30–90 mins',
+      items: ['Edge Control & Styling', 'Beads & Accessories', 'Hair Colour Consultation', 'Wig Cap Construction', 'Extension Maintenance', 'Silk Press (on natural hair)']
+    }
+  };
+
+  function openModal(key) {
+    const s = serviceData[key];
+    document.getElementById('modal-body').innerHTML = `
+      <p class="modal-badge">${s.badge}</p>
+      <h2 class="modal-service-name">${s.name}</h2>
+      <p class="modal-desc">${s.desc}</p>
+      <ul class="service-items" style="margin-bottom:2rem;">
+        ${s.items.map(i => `<li>${i}</li>`).join('')}
+      </ul>
+      <button class="btn-primary" style="width:100%;text-align:center;" onclick="closeModal(); scrollToBooking('${s.name}')">Book ${s.name}</button>
+    `;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.booking-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.booking-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+
+  function scrollToBooking(service) {
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      const sel = document.getElementById('service');
+      if (sel) {
+        for (let opt of sel.options) {
+          if (opt.text.toLowerCase().includes(service.toLowerCase().split(' ')[0])) {
+            sel.value = opt.value;
+            break;
+          }
+        }
+      }
+    }, 600);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  function submitBooking(e) {
+    e.preventDefault();
+    const name = document.getElementById('fname').value + ' ' + document.getElementById('lname').value;
+    const service = document.getElementById('service').value;
+    const date = document.getElementById('date').value;
+    if (!service) { showToast('Please select a service.'); return; }
+    showToast(`✓ Booking request received for ${name}! We'll confirm via WhatsApp soon.`);
+    e.target.reset();
+  }
+
+  function submitContact(e) {
+    e.preventDefault();
+    showToast('✓ Message sent! We\'ll get back to you shortly.');
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
